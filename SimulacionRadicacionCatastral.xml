@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<SimulacionRadicacionCatastral>
+
+    <predio>
+        <direccion_predio>AK 30 70 31</direccion_predio>
+        <codigo_sector>004568 34 45 000 00000</codigo_sector>
+        <localidad>Barrios Unidos</localidad>
+        <chip>AAAOY48FJN</chip>
+        <propietarios>Pedro Andres Carrillo</propietarios>
+        <estrato>3</estrato>
+        <destino_economico>Comercial</destino_economico>
+        <usos>Residencial y comercial</usos>
+        <area_terreno>70</area_terreno>
+        <area_construccion>215</area_construccion>
+
+        <radicacion>
+            <anio>2026</anio>
+            <num_radicacion>347643</num_radicacion>
+            <fecha>2026-08-20</fecha>
+            <estado>Transferencia</estado>
+            <codigo_tramite>31</codigo_tramite>
+            <observaciones>Solicita incorporacion de construccion nueva de 3 pisos</observaciones>
+
+            <solicitante>
+                <documento>79234551</documento>
+                <nombre>Pedro Andres Carrillo</nombre>
+                <relacionpredio>Propietario</relacionpredio>
+                <correo>pandresc54@gmail.com</correo>
+                <celular>3120984427</celular>
+            </solicitante>
+        </radicacion>
+    </predio>
+
+</SimulacionRadicacionCatastral>

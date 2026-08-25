@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  
+  <xs:simpleType name="LocalidadType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Usme"/>
+      <xs:enumeration value="San Cristobal"/>
+      <xs:enumeration value="Ciudad Bolivar"/>
+      <xs:enumeration value="Bosa"/>
+      <xs:enumeration value="Kennedy"/>
+      <xs:enumeration value="Fontibon"/>
+      <xs:enumeration value="Engativa"/>
+      <xs:enumeration value="Suba"/>
+      <xs:enumeration value="Usaquen"/>
+      <xs:enumeration value="Barrios Unidos"/>
+      <xs:enumeration value="Chapinero"/>
+      <xs:enumeration value="Teusaquillo"/>
+      <xs:enumeration value="Santa fe"/>
+      <xs:enumeration value="Martires"/>
+      <xs:enumeration value="Puente Aranda"/>
+      <xs:enumeration value="Rafael Uribe Uribe"/>
+      <xs:enumeration value="Tunjuelito"/>
+      <xs:enumeration value="Sumapaz"/>
+      <xs:enumeration value="Antonio Nariño"/>
+      <xs:enumeration value="La Candelaria"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DestinoType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Residencial"/>
+      <xs:enumeration value="Comercial"/>
+      <xs:enumeration value="Industrial"/>
+      <xs:enumeration value="Dotacional"/>
+      <xs:enumeration value="Lote"/>
+      <xs:enumeration value="Via"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+  <xs:simpleType name="EstadoType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Transferencia"/>
+      <xs:enumeration value="Estudio Previo"/>
+      <xs:enumeration value="En visita a terreno"/>
+      <xs:enumeration value="En actualizacion cartografica"/>
+      <xs:enumeration value="En mutacion"/>
+      <xs:enumeration value="Entregas"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TramiteType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="31"/> <!-- Incorporacion de construccion -->
+      <xs:enumeration value="32"/> <!-- Rectificacion área construida -->
+      <xs:enumeration value="7"/> <!-- Incorporacion mejora en predio ajeno -->
+      <xs:enumeration value="5"/> <!-- Modificación uso y destino -->
+      <xs:enumeration value="97"/> <!-- Correcion ID predial -->
+      <xs:enumeration value="10"/> <!-- Cambio de nombre -->
+      <xs:enumeration value="21"/> <!-- Desenglobe PH -->
+      <xs:enumeration value="9"/> <!-- Reforma PH -->
+      <xs:enumeration value="74"/> <!-- Certificacion de cabida y linderos -->
+      <xs:enumeration value="22"/> <!-- Desenglobe NPH -->
+      <xs:enumeration value="23"/> <!-- Englobe NPH -->
+      <xs:enumeration value="64"/> <!-- Cancelacion de predio -->
+      <xs:enumeration value="49"/> <!-- Recurso de reposición -->
+
+    </xs:restriction>
+  </xs:simpleType>
+
+    <xs:simpleType name="ObservacionesType">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="200"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+  <xs:simpleType name="SolicitanteType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Propietario"/>
+      <xs:enumeration value="Apoderado"/>
+      <xs:enumeration value="Heredero"/>
+      <xs:enumeration value="Representante Legal"/>
+      <xs:enumeration value="Entidad publica"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+
+  <!-- Raíz -->
+    <xs:element name="SimulacionRadicacionCatastral">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="predio">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="direccion_predio" type="xs:string"/>
+                            <xs:element name="codigo_sector" type="xs:string"/>
+                            <xs:element name="localidad" type="LocalidadType"/>
+                            <xs:element name="chip" type="xs:string"/>
+                            <xs:element name="propietarios" type="xs:string"/>
+
+                            <xs:element name="estrato">
+                                <xs:simpleType>
+                                    <xs:restriction base="xs:integer">
+                                    <xs:minInclusive value="0"/>
+                                    <xs:maxInclusive value="6"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+
+                            <xs:element name="destino_economico" type="DestinoType"/>
+                            <xs:element name="usos" type="xs:string"/>
+                            <xs:element name="area_terreno" type="xs:decimal"/>
+                            <xs:element name="area_construccion" type="xs:decimal"/>
+
+
+                            <xs:element name="radicacion">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="anio" type="xs:gYear"/>
+                                        <xs:element name="num_radicacion" type="xs:string"/>
+                                        <xs:element name="fecha" type="xs:date"/>
+                                        <xs:element name="estado" type="EstadoType"/>
+                                        <xs:element name="codigo_tramite" type="TramiteType"/>
+                                        <xs:element name="observaciones" type="ObservacionesType"/>
+
+                                        <xs:element name="solicitante">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="documento" type="xs:string"/>
+                                                    <xs:element name="nombre" type="xs:string"/>
+                                                    <xs:element name="relacionpredio" type="SolicitanteType"/>
+                                                    <xs:element name="correo" type="EmailType"/>
+                                                    <xs:element name="celular" type="xs:string"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
